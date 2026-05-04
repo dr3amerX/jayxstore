@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JayXstores Admin Store</title>
+  <link rel="stylesheet" href="styles admin.css">
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="sidebar">
+      <div class="brand-lockup">
+        <p class="eyebrow">Admin Console</p>
+        <div class="brand">JayXstores</div>
+      </div>
+
+      <button type="button" id="orderNotificationButton" class="notification-button" aria-label="View order notifications">
+        <span class="notification-icon" aria-hidden="true">🔔</span>
+        <span class="notification-copy">Order Notifications</span>
+        <span id="notificationBadge" class="notification-badge">0</span>
+      </button>
+      <p id="notificationMessage" class="notification-message">No new orders yet.</p>
+
+      <nav class="sidebar-nav" aria-label="Primary">
+        <a href="#dashboard" class="nav-link active">Dashboard</a>
+        <a href="#manage" class="nav-link">Add Product</a>
+        <a href="#inventory" class="nav-link">Inventory</a>
+        <a href="#storeCheckout" class="nav-link">Store Checkout <span id="navOrderCount" class="nav-count">0</span></a>
+        <a href="#customerReviews" class="nav-link">Customer Reviews <span id="navReviewCount" class="nav-count">0</span></a>
+        <a href="../web-signin/index.html" class="nav-link">Sign In</a>
+      </nav>
+
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <section class="hero-panel">
+        <div class="hero-copy">
+          <p class="hero-kicker">JayXstores Inventory Studio</p>
+          <h1>Admin Management Control Centre Hub.</h1>
+         
+        </div>
+
+        <div class="hero-tools">
+          <label class="search-field">
+            <span>Search inventory</span>
+            <input id="search" type="search" placeholder="Search phones, computers, accessories..." />
+          </label>
+          <div class="hero-callout">
+            <span class="callout-label">Live sync</span>
+            <strong id="inventoryStatus">Connected to product catalog</strong>
+            <p>Changes made here are intended to reflect on the main JayXstores page.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Store statistics">
+        <article class="stat-card">
+          <span class="stat-label">Products</span>
+          <strong id="statProducts">0</strong>
+          <p>Active listings currently shown in inventory.</p>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Low Stock</span>
+          <strong id="statLowStock">0</strong>
+          <p>Items with five units or fewer remaining.</p>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Categories</span>
+          <strong id="statCategories">0</strong>
+          <p>Distinct product groups in your catalog.</p>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Cart Items</span>
+          <strong id="statCartCount">0</strong>
+          <p>Demo cart entries added from the admin view.</p>
+        </article>
+      </section>
+
+      <section id="manage" class="content-grid">
+        <div class="panel panel-form">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Product Editor</p>
+              <h2>Launch or update a product</h2>
+            </div>
+            <span id="formModeBadge" class="mode-badge">Create Mode</span>
+          </div>
+
+          <form id="addProductForm" class="product-form">
+            <label class="field field-full">Product name
+              <input id="pName" name="name" type="text" required placeholder="e.g. Tecno Spark 20" />
+            </label>
+
+            <label class="field field-full">Description
+              <textarea id="pDesc" name="description" rows="4" required placeholder="Short description for the store listing"></textarea>
+            </label>
+
+            <label class="field">Category
+              <input id="pCategory" name="category" type="text" placeholder="phones / laptops / accessories / gadgets" />
+            </label>
+
+            <label class="field">Stock
+              <input id="pStock" name="stock" type="number" min="0" value="1" required />
+            </label>
+
+            <label class="field">Color
+              <input id="pColor" name="color" type="text" placeholder="e.g. Black" />
+            </label>
+
+            <label class="field">Price (&#8358;)
+              <input id="pPrice" name="price" type="number" min="0" step="0.01" required />
+            </label>
+
+            <label class="field field-full">Image URL
+              <input id="pImage" name="image" type="url" placeholder="https://... (optional)" />
+            </label>
+
+            <label class="field field-full">Or upload image
+              <input id="pImageFile" name="imageFile" type="file" accept="image/*" />
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn primary">Add Product</button>
+              <button type="button" id="cancelEdit" class="btn secondary">Clear Form</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel panel-notes">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Operator Notes</p>
+              <h2>Publishing checklist</h2>
+            </div>
+          </div>
+
+          <div class="note-stack">
+            <article class="note-card accent-coral">
+              <h3>Before you publish</h3>
+              <p>Use clear product names, specific categories, and a strong lead image so the main store reads cleanly.</p>
+            </article>
+            <article class="note-card accent-gold">
+              <h3>Watch stock health</h3>
+              <p>Anything at five units or less is surfaced as low stock so you can restock before customer demand spikes.</p>
+            </article>
+            <article class="note-card accent-teal">
+              <h3>Editing flow</h3>
+              <p>Click any product card's Edit button to load it back into the form, update it, and republish instantly.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="inventory" class="panel inventory-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Inventory View</p>
+            <h2>Current catalog</h2>
+          </div>
+          <div class="inventory-meta">
+            <span id="catalogCount" class="catalog-pill">0 products</span>
+          </div>
+        </div>
+
+        <div id="products" class="products-grid" aria-live="polite"></div>
+      </section>
+
+      <section id="storeCheckout" class="panel orders-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Store Checkout</p>
+            <h2>Customer orders</h2>
+          </div>
+          <div class="orders-actions">
+            <span class="catalog-pill"><span id="orderCount">0</span> order(s)</span>
+            <button type="button" id="allOrdersToggle" class="sidebar-action">Show All Orders</button>
+            <button type="button" id="pendingOrdersToggle" class="sidebar-action">Show Pending Orders</button>
+            <button type="button" id="verifiedOrdersToggle" class="sidebar-action">Show Verified Orders</button>
+            <button type="button" id="refreshOrders" class="sidebar-action">Refresh Orders</button>
+          </div>
+        </div>
+        <p class="receipt-help">Orders placed from the main JayXstore checkout are listed here when they are saved to the shared order store.</p>
+        <label class="receipt-search">
+          <span>Search Order ID</span>
+          <input id="orderSearchInput" type="search" placeholder="Enter order ID..." autocomplete="off" />
+        </label>
+        <div id="receiptList" class="receipt-list" aria-live="polite">
+          <p class="receipt-empty">No customer orders yet.</p>
+        </div>
+      </section>
+
+      <section id="customerReviews" class="panel reviews-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Customer Reviews</p>
+            <h2>Reviews from main JayXstore products</h2>
+          </div>
+          <div class="orders-actions">
+            <span class="catalog-pill"><span id="reviewCount">0</span> review(s)</span>
+            <button type="button" id="refreshReviews" class="sidebar-action">Refresh Reviews</button>
+          </div>
+        </div>
+        <p class="receipt-help">Product reviews saved on the main JayXstore page are collected here for quick admin monitoring.</p>
+        <div id="reviewList" class="review-admin-list" aria-live="polite">
+          <p class="receipt-empty">No customer reviews yet.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="cartModal" class="cart-modal" aria-hidden="true">
+    <div class="cart-content">
+      <button id="closeCart" class="close" type="button" aria-label="Close cart">&times;</button>
+      <h3>Your Cart</h3>
+      <ul id="cartList"></ul>
+      <div class="cart-footer">
+        <strong>Total: <span id="cartTotal">₦0.00</span></strong>
+        <button id="checkout" class="checkout" type="button">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,446 @@
+/* Dark Mode Styling for E-Commerce Store */
+
+:root {
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #2d2d2d;
+  --text-primary: #e0e0e0;
+  --text-secondary: #b0b0b0;
+  --accent: #4a9eff;
+  --accent-hover: #3a8eef;
+  --border: #444;
+  --success: #4caf50;
+  --warning: #ff9800;
+  --danger: #f44336;
+}
+
+/* Force dark background on all elements */
+* {
+  background-color: var(--bg-primary) !important;
+}
+
+html {
+  background-color: var(--bg-primary) !important;
+}
+
+body {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+main,
+.main {
+  background-color: var(--bg-primary) !important;
+}
+
+/* Side Menu */
+.side-menu,
+aside {
+  background-color: var(--bg-secondary) !important;
+  border-right: 1px solid var(--border);
+}
+
+.side-menu .brand,
+.side-menu .tag {
+  color: var(--text-primary) !important;
+  background-color: var(--bg-secondary) !important;
+}
+
+/* Make JayXstores Brand Bigger and More Visible */
+.side-menu .brand {
+  font-size: 2.5em !important;
+  font-weight: bold !important;
+  color: var(--accent) !important;
+  text-shadow: 0 2px 8px rgba(74, 158, 255, 0.5) !important;
+  margin: 20px 0 10px 0 !important;
+  padding: 15px !important;
+  letter-spacing: 1px !important;
+}
+
+.side-menu nav,
+.side-menu nav ul,
+.side-menu nav ul li {
+  background-color: var(--bg-secondary) !important;
+}
+
+.side-menu nav ul li a {
+  color: var(--text-primary) !important;
+  background-color: var(--bg-secondary) !important;
+}
+
+.side-menu nav ul li a:hover {
+  color: var(--accent) !important;
+  background-color: #363636 !important;
+}
+
+/* Header & Navigation */
+header,
+.hero,
+nav,
+.navbar {
+  background-color: var(--bg-secondary) !important;
+  border-color: var(--border);
+  color: var(--text-primary) !important;
+}
+
+/* Product Grid Container */
+#products,
+.products-grid,
+.catalog,
+.grid {
+  background-color: var(--bg-primary) !important;
+}
+
+.catalog {
+  background-color: var(--bg-primary) !important;
+}
+
+.section,
+.wrap {
+  background-color: var(--bg-primary) !important;
+}
+
+/* Product Cards */
+.product {
+  background-color: #ffffff !important;
+  border-color: var(--border);
+  color: #333333 !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+}
+
+.product:hover {
+  background-color: #f5f5f5 !important;
+  box-shadow: 0 8px 16px rgba(74, 158, 255, 0.3);
+  border-color: var(--accent);
+}
+
+.product h3 {
+  color: #333333 !important;
+}
+
+.product .desc {
+  color: #666666 !important;
+}
+
+.product .price {
+  color: var(--accent) !important;
+  font-weight: bold;
+}
+
+.product .stock {
+  color: #666666 !important;
+  font-size: 0.9em;
+}
+
+/* Buttons */
+button,
+.btn,
+input[type="button"],
+input[type="submit"] {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+button:hover,
+.btn:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(74, 158, 255, 0.4);
+}
+
+/* Product Action Buttons */
+.product-actions button {
+  background-color: var(--accent);
+  color: white;
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  margin: 4px 2px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.product-actions button.add {
+  background-color: var(--success);
+}
+
+.product-actions button.add:hover {
+  background-color: #45a049;
+}
+
+.product-actions button.edit {
+  background-color: var(--accent);
+}
+
+.product-actions button.edit:hover {
+  background-color: var(--accent-hover);
+}
+
+.product-actions button.remove {
+  background-color: var(--danger);
+}
+
+.product-actions button.remove:hover {
+  background-color: #da190b;
+}
+
+/* Forms */
+form,
+.form {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  color: var(--text-primary);
+}
+
+form input,
+form textarea,
+form select,
+.form input,
+.form textarea,
+.form select {
+  background-color: #1f1f1f;
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  padding: 8px;
+  margin: 8px 0;
+  border-radius: 4px;
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus,
+.form input:focus,
+.form textarea:focus,
+.form select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(74, 158, 255, 0.2);
+}
+
+form label,
+.form label {
+  color: var(--text-primary);
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+/* Cart Modal */
+#cartModal,
+.modal {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+#cartModal > div,
+.modal-content {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+}
+
+/* Cart List */
+#cartList,
+.cart-list {
+  list-style: none;
+  padding: 0;
+}
+
+#cartList li,
+.cart-list li {
+  background-color: #1f1f1f;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 4px;
+  border-left: 3px solid var(--accent);
+  color: var(--text-primary);
+}
+
+#cartList li button,
+.cart-list li button {
+  background-color: var(--danger);
+  color: white;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+#cartList li button:hover,
+.cart-list li button:hover {
+  background-color: #da190b;
+}
+
+/* Search Bar */
+#search,
+.search-input {
+  background-color: #1f1f1f;
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  padding: 10px;
+  border-radius: 4px;
+}
+
+#search:focus,
+.search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(74, 158, 255, 0.2);
+}
+
+/* Cart Summary */
+.cart-summary {
+  background-color: var(--accent);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cart-summary:hover {
+  background-color: var(--accent-hover);
+  box-shadow: 0 4px 12px rgba(74, 158, 255, 0.4);
+}
+
+#cartCount {
+  background-color: var(--danger);
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-weight: bold;
+  font-size: 0.8em;
+}
+
+/* Close Button */
+#closeCart,
+.close-btn {
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#closeCart:hover,
+.close-btn:hover {
+  background-color: #363636;
+  border-color: var(--accent);
+}
+
+/* Checkout Button */
+#checkout,
+.checkout-btn {
+  background-color: var(--success);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+#checkout:hover,
+.checkout-btn:hover {
+  background-color: #45a049;
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+}
+
+/* Text Content */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary);
+}
+
+/* Make Hero H1 Bigger */
+.hero h1 {
+  font-size: 4em !important;
+  font-weight: bold !important;
+  color: var(--accent) !important;
+  text-shadow: 0 4px 12px rgba(74, 158, 255, 0.6) !important;
+  margin: 30px 0 !important;
+  letter-spacing: 2px !important;
+}
+
+p, span, a {
+  color: var(--text-primary);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+/* Alerts & Messages */
+.alert,
+.message {
+  border-radius: 4px;
+  padding: 12px;
+  margin: 12px 0;
+}
+
+.alert-success {
+  background-color: rgba(76, 175, 80, 0.2);
+  color: #4caf50;
+  border: 1px solid #4caf50;
+}
+
+.alert-warning {
+  background-color: rgba(255, 152, 0, 0.2);
+  color: #ff9800;
+  border: 1px solid #ff9800;
+}
+
+.alert-error,
+.alert-danger {
+  background-color: rgba(244, 67, 54, 0.2);
+  color: #f44336;
+  border: 1px solid #f44336;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .product {
+    margin: 8px;
+  }
+
+  form {
+    padding: 12px;
+  }
+
+  #cartModal > div,
+  .modal-content {
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+}
